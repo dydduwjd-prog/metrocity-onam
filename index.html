@@ -270,7 +270,7 @@
   .reg-wrap::before{left:0}
   .reg-wrap::after{right:0}
   .reg-title{font-family:var(--heavy);font-weight:400;font-size:clamp(23px,6.6vw,32px);letter-spacing:-.04em;margin:0 0 6px;color:#14161a}
-  .reg-sub{font-size:12.5px;color:#8b8f95;margin:0 0 20px;line-height:1.7}
+  .reg-sub{font-size:12.5px;color:#8b8f95;margin:0 0 10px;line-height:1.7}
   .flabel{display:block;font-size:15px;font-weight:800;color:#1b1e23;margin:18px 0 7px;letter-spacing:-.02em}
   .flabel .req{color:var(--red);margin-left:3px;font-weight:800}
   .phone3{display:grid;grid-template-columns:1.05fr 1fr 1.15fr;gap:7px}
@@ -370,7 +370,23 @@
   .head-sms{display:none;align-items:center;justify-content:center;width:34px;height:34px;border-radius:50%;
     background:#f0ede4;color:#0f2740;flex:0 0 auto;border:1px solid #e2dcc9}
   .head-sms svg{width:17px;height:17px}
-  .bbar{grid-template-columns:repeat(4,1fr)}
+  /* 하단 고정 바 : 전화 · 문자 · 카톡 · 방문예약 · 자료받기 (5칸) */
+  .bbar{grid-template-columns:repeat(5,1fr)}
+  .bbar .it{padding:9px 2px 8px;gap:2px}
+  .bbar .it svg{width:24px;height:24px}
+  .bbar .it span{font-size:10.8px;letter-spacing:-.04em;white-space:nowrap}
+  .bbar .it.kakao{background:#FEE500}
+  .bbar .it.kakao svg,.bbar .it.kakao span{color:#3B1E1E}
+  .bbar .it.kakao:active{background:#f2d900}
+  /* 카카오톡 상담 버튼 */
+  .kakao-btn{display:flex;align-items:center;justify-content:center;gap:8px;margin:10px 0 0;
+    background:#FEE500;color:#3B1E1E;font-size:15.5px;font-weight:800;letter-spacing:-.02em;
+    padding:13px 12px;border-radius:2px;box-shadow:0 3px 10px rgba(0,0,0,.10)}
+  .kakao-btn svg{width:20px;height:20px;flex:0 0 auto}
+  .kakao-btn:active{filter:brightness(.96)}
+  .reg-title{font-size:clamp(19px,5.5vw,29px)}
+  .reg-note{margin:0 0 20px;background:#faf8f2;border-left:3px solid #c9a34a;border-radius:0 2px 2px 0;
+    padding:11px 13px;font-size:12.5px;line-height:1.72;color:#4a4f56;letter-spacing:-.01em}
   .hp{position:absolute!important;left:-9999px!important;top:auto;width:1px;height:1px;overflow:hidden;opacity:0;pointer-events:none}
   .contact-line{margin:16px auto 0;text-align:center;font-size:12.5px;color:#4d5157;line-height:1.95;letter-spacing:-.01em}
   .contact-line a{font-weight:800;color:#0f2740;border-bottom:1px solid #c9c3b2}
@@ -388,7 +404,8 @@
   .foot .pol a{color:#cfdce8}
   .foot .cr{margin-top:16px;font-size:10.5px;color:#4f6076}
   @media (min-width:420px){ .head-sms{display:flex} }
-  @media (min-width:820px){ .bbar{max-width:640px} .contact-line{font-size:13px} }
+  @media (min-width:820px){ .bbar{max-width:680px} .contact-line{font-size:13px}
+    .bbar .it span{font-size:12px} .bbar .it svg{width:27px;height:27px} .bbar .it{padding:11px 4px 10px} }
 
   @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 </style>
@@ -408,7 +425,7 @@
       </span>
       <span class="num" data-contact="phone">010-9218-3095</span>
     </a>
-    <a class="head-cta" href="#register">관심고객등록</a>
+    <a class="head-cta" href="#register">무료 자료받기</a>
     <a class="head-sms" href="sms:010-9218-3095" aria-label="문자 문의 010-9218-3095">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.4 8.4 0 0 1-9 8.4 9.6 9.6 0 0 1-3.9-.8L3 21l1.9-4.6A8.4 8.4 0 0 1 12 3.1a8.4 8.4 0 0 1 9 8.4Z"/><path d="M8.5 11.5h7"/></svg>
     </a>
@@ -683,6 +700,10 @@
         <div class="pick" id="v-pick">방문하실 날짜를 선택해 주세요.</div>
         <div class="err" id="v-date-err">예약 날짜를 선택해 주세요.</div>
         <button class="btn-primary" id="v-submit" type="button">방문예약 신청</button>
+        <a class="kakao-btn" href="https://pf.kakao.com/_hgxeeX/chat" data-kakao target="_blank" rel="noopener" aria-label="카카오톡 채널 1:1 상담 (새 창)">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 4.2c-4.8 0-8.7 3-8.7 6.7 0 2.4 1.6 4.5 4.1 5.7l-1 3.3c-.1.3.2.5.4.4l3.9-2.5c.4.1.9.1 1.3.1 4.8 0 8.7-3 8.7-6.7S16.8 4.2 12 4.2z"/></svg>
+          카카오톡 1:1 상담
+        </a>
         <p class="contact-line">
           전화 상담 <a href="tel:010-9218-3095" data-contact="phone">010-9218-3095</a><br>
           문자 상담 <a href="sms:010-9218-3095" data-contact="sms">010-9218-3095</a>
@@ -699,8 +720,9 @@
 <!-- ================= 관심고객등록 ================= -->
 <section class="sec sec-cream" id="register">
   <div class="reg-wrap">
-    <h2 class="reg-title">관심고객등록</h2>
+    <h2 class="reg-title">무료 자료받기 · 관심고객등록</h2>
     <p class="reg-sub">분양 소식과 방문 안내를 가장 먼저 받아보세요.</p>
+    <p class="reg-note">전화 상담이 부담스러우시면 평형표·분양가표 등 안내 자료만 문자·카카오톡으로 먼저 받아보실 수 있습니다.</p>
 
     <div class="hp" aria-hidden="true"><label for="r-hp">회사명</label><input id="r-hp" type="text" tabindex="-1" autocomplete="off"></div>
 
@@ -717,10 +739,10 @@
     <div class="err" id="r-phone-err">휴대전화 번호를 정확히 입력해 주세요.</div>
 
     <label class="flabel" for="r-msg">문의내용</label>
-    <textarea id="r-msg" placeholder="궁금하신 내용을 남겨 주세요."></textarea>
+    <textarea id="r-msg" placeholder="궁금하신 내용(관심 평형 등)을 남겨 주세요."></textarea>
 
     <div class="privacy">
-      <div class="pt">※ 개인정보 수집·이용에 관한 사항 [필수]</div>
+      <div class="pt">※ 개인정보 수집·이용에 관한 사항 (필수)</div>
       <div class="box">
         <b>· 수집항목</b> 성명, 휴대전화번호, 문의내용(선택)<br>
         <b>· 수집·이용목적</b> 분양 상담, 방문예약 접수 및 안내, 모델하우스 방문 일정 조율<br>
@@ -736,7 +758,11 @@
       <div class="err" id="r-agree-err">개인정보 수집·이용에 동의해 주세요.</div>
     </div>
 
-    <button class="btn-primary" id="r-submit" type="button">등록하기</button>
+    <button class="btn-primary" id="r-submit" type="button">무료 자료 받기 신청</button>
+    <a class="kakao-btn" href="https://pf.kakao.com/_hgxeeX/chat" data-kakao target="_blank" rel="noopener" aria-label="카카오톡 채널 1:1 상담 (새 창)">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 4.2c-4.8 0-8.7 3-8.7 6.7 0 2.4 1.6 4.5 4.1 5.7l-1 3.3c-.1.3.2.5.4.4l3.9-2.5c.4.1.9.1 1.3.1 4.8 0 8.7-3 8.7-6.7S16.8 4.2 12 4.2z"/></svg>
+      카카오톡 1:1 상담
+    </a>
     <p class="contact-line">
       전화 상담 <a href="tel:010-9218-3095" data-contact="phone">010-9218-3095</a><br>
       문자 상담 <a href="sms:010-9218-3095" data-contact="sms">010-9218-3095</a>
@@ -755,6 +781,7 @@
   <div class="c">
     분양문의 <a href="tel:010-9218-3095" data-contact="phone">010-9218-3095</a>
     · 문자문의 <a href="sms:010-9218-3095" data-contact="sms">010-9218-3095</a>
+    · 카톡상담 <a href="https://pf.kakao.com/_hgxeeX/chat" data-kakao target="_blank" rel="noopener">카카오톡 1:1 상담</a>
     · AM 10:00 ~ PM 18:00
   </div>
 
@@ -764,9 +791,7 @@
   </div>
 
   <div class="biz">
-    시행 [시행사명] · 시공 [시공사명] · 대표 [대표자명]<br>
-    사업자등록번호 [000-00-00000] · 주소 [경기도 남양주시 ○○로 00]<br>
-    모델하우스 [모델하우스 주소 입력] · 관람시간 AM 10:00 ~ PM 18:00
+    모델하우스 관람시간 AM 10:00 ~ PM 18:00 (방문예약 시 상세 위치 안내)
   </div>
 
   <p class="n">
@@ -803,6 +828,10 @@
     </svg>
     <span>문자문의</span>
   </a>
+  <a class="it kakao" href="https://pf.kakao.com/_hgxeeX/chat" data-kakao target="_blank" rel="noopener" aria-label="카카오톡 1:1 상담 (새 창)">
+    <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 4.2c-4.8 0-8.7 3-8.7 6.7 0 2.4 1.6 4.5 4.1 5.7l-1 3.3c-.1.3.2.5.4.4l3.9-2.5c.4.1.9.1 1.3.1 4.8 0 8.7-3 8.7-6.7S16.8 4.2 12 4.2z"/></svg>
+    <span>카톡상담</span>
+  </a>
   <a class="it" href="#visit">
     <svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round">
       <path d="M4 28V16l7-5 7 5v12"/><path d="M18 28V19h8v9"/><path d="M4 28h24"/>
@@ -815,7 +844,7 @@
       <path d="M6 3h15l4 4v22H6z"/><path d="M10 9h8M10 13.5h8M10 18h5"/>
       <path d="M17.5 26l6.5-6.5 2.5 2.5-6.5 6.5-3 .5z"/>
     </svg>
-    <span>관심고객등록</span>
+    <span>자료받기</span>
   </a>
 </nav>
 
@@ -843,6 +872,7 @@
     WEBHOOK_URL: "https://script.google.com/macros/s/AKfycbyl-LuKXvcE6aHPMcPJv9Gn1M_EFc3FWB3XvBE8pIdkFdgNmQIRm24ervUnVGTYTVYzGg/exec",
     PHONE: "010-9218-3095",
     SMS: "010-9218-3095",
+    KAKAO: "https://pf.kakao.com/_hgxeeX/chat",
     SITE_NAME: "메트로시티 오남역",
     REQUEST_TIMEOUT_MS: 15000,
     DEBUG: false
@@ -937,6 +967,10 @@
     Array.prototype.forEach.call(document.querySelectorAll('a[href^="sms:"]'), function(a){ a.setAttribute("href", sms); });
     Array.prototype.forEach.call(document.querySelectorAll('[data-contact="phone"]'), function(el){ el.textContent = CONFIG.PHONE; });
     Array.prototype.forEach.call(document.querySelectorAll('[data-contact="sms"]'), function(el){ el.textContent = CONFIG.SMS; });
+    var kakao = String(CONFIG.KAKAO == null ? "" : CONFIG.KAKAO).trim();
+    if (kakao){
+      Array.prototype.forEach.call(document.querySelectorAll('a[data-kakao]'), function(a){ a.setAttribute("href", kakao); });
+    }
   }
   applyContacts();
 
@@ -1163,15 +1197,15 @@
     setBusy("r-submit", true, "전송 중…");
     sendSubmission(CONFIG, payload).then(function(r){
       busy.interest = false;
-      setBusy("r-submit", false, "등록하기");
+      setBusy("r-submit", false, "무료 자료 받기 신청");
       if (CONFIG.DEBUG) console.log("[interest]", r);
 
       if (r.ok){
         showResult($("r-done"), $("r-done-title"), $("r-done-body"), "ok",
-          "관심고객 등록이 접수되었습니다",
+          "자료 신청이 접수되었습니다",
           payload.name + " · " + payload.phone + "\n" +
           (payload.message ? "문의내용 : " + payload.message + "\n" : "") +
-          "분양 소식과 방문 안내를 순서대로 연락드리겠습니다.\n" +
+          "평형표·분양가표 등 안내 자료를 문자·카카오톡으로 보내드리겠습니다.\n" +
           "등록 시각 " + stamp(new Date()));
         return;
       }
